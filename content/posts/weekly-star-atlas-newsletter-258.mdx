@@ -1,0 +1,141 @@
+---
+title: "Weekly Star Atlas Newsletter #258"
+date: "2026-11-30T21:15:02"
+modified: "2026-11-30T21:15:02"
+type: "newsletter"
+slug: "weekly-star-atlas-newsletter-258"
+description: "Last week saw the launch of the free Preseason Prestige Pass in UE5, alongside the introduction of bots to hosted shooter matches. Meanwhile, with SAGE C4 Phase 3.2 now live, we got a glimpse of what might be in store for Phase 4, with Unique Crew emerging as a potential major addition. The team also clarified how several existing assets will fit into C4&#8217;s regional governance and crafting systems."
+image: "https://assets.aephia.com/wp-assets/c9c44e9ca1c22c842cc0405bd8114ec924fc3ce328c17048e2cb5208d1d525dd.png"
+author:
+  id: 1
+  name: "Funcracker"
+wp:
+  id: 19000
+categories: ["news","Newsletter"]
+---
+
+_Welcome to our 258th newsletter on Star Atlas! This weekly newsletter, published by Aephia Industries, focuses entirely on the development of this ambitious game. Here, we attempt to aggregate all the newsworthy tidbits revealed, primarily by the team, throughout the past week._
+
+---
+
+Last week saw the launch of the free Preseason Prestige Pass in UE5, alongside the introduction of bots to hosted shooter matches. Meanwhile, with SAGE C4 Phase 3.2 now live, we got a glimpse of what might be in store for Phase 4, with Unique Crew emerging as a potential major addition. The team also clarified how several existing assets will fit into C4’s regional governance and crafting systems.
+
+_Let’s dive in!_
+
+## UE5 Patch
+
+The free Preseason Prestige Pass went live last week alongside the latest UE5 release. [Our previous newsletter](https://aephia.com/star-atlas/weekly-star-atlas-newsletter-257/) covered how its 30 levels, daily, weekly, and monthly challenges work. The release also brings configurable bots to hosted Racing, Deathrace, and shooter modes.
+
+Bots award 20% of human-player XP in both Deathrace and gunplay. Jindo (Community Manager and UE5 Contributor) also supplied the complete patch notes:
+
+### Racing & Deathrace
+
+* All race modes now use Arcade handling, with improved hover steering, suspension, slope handling, braking and collisions.
+* Impacts now apply damage correctly.
+* Fixed wrong ship headings at starts/respawns.
+* Fixed controller stick drift, hover rubber banding, speed bursts after packet loss and overpowered race weapons.
+* Improved race countdowns and recovery. Failed starts restore steering and release brakes.
+* Players auto-join the next race unless they choose to skip, wait or spectate.
+* Hosts can set race bots and difficulty (Easy–Elite). Deathrace has track selection and separate Exinade normal/reverse leaderboards and personal bests.
+* Bots better avoid obstacles, corner, drift, target gates, use jump pads and recover from missed checkpoints. They hold starting lanes, choose from three Exinade lines in both directions and use more ship types.
+* Deathrace bots attack racers and line up shots on straights. Beating a bot awards 20% of human-racer XP.
+* Deathrace results now show character XP and the correct mode name.
+* Fixed Volant forward Gate 15 and reverse Gate 18 edge crossings.
+
+### Shooter Bots
+
+* Added bots to hosted Surge, DM, Explosive DM, GunGame, TDM, Explosive TDM and Zones.
+* Hosts can toggle bots. Bots fill open slots, make room for joining players and don’t receive top-player rewards.
+* Bots roam maps, sprint between fights, dodge with movement abilities, capture Zones, switch guns, fire semi-autos and seek heavy ammo.
+* Bot kills/deaths count in V2 lobbies. Bot kills award 20% XP.
+* Bot counts adjust to help maintain host performance and pause between matches.
+* Bot names now match the scoreboard. Race opponent tags appear only while targeted, and racing bots use callsigns.
+
+![Star Atlas  [UE5] - Prestige Pass Infographic](https://assets.aephia.com/wp-assets/b0818cb5977bf252c1b45a89c589776a4de584d751ba3d62a4b90e7e4656f8ea.png)
+
+Star Atlas \[UE5\] – Prestige Pass Infographic
+
+### Match Flow & Combat
+
+* Spectating is optional. Late race joiners can move in the pits; **Stop Spectating** returns eligible players to play.
+* Fixed admitted players stuck without a pawn in Arena, Dogfight, Ship Combat and Siege.
+* Arena spawning retries after delays from selection, team assignment or map loading.
+* Improved hosted-party server launches with clear readiness errors and cancellation during allocation.
+* Fixed Gateway Surge spawn selection.
+* Fixed GunGame melee-tier respawns granting a rocket launcher.
+* Fixed Ship weapons firing slowly or losing ammo.
+* Fixed multiplayer mantle lockups and a server crash after the last player disconnects.
+* Fixed Dogfight retry spawning a stale enemy wave or starting the next match in spectator mode.
+
+### Results & UI
+
+* On results screens, **L** toggles leaderboards, **G** switches match/global standings, and **Q / E** moves between slides.
+* Fixed Character Level bar recovery after results navigation and empty overhead health/shield bars.
+
+### Characters & Customization
+
+* Airbike, X4, Jet and Solos dismount left, with a safe alternate exit if blocked. Fixed lobby favorites briefly showing the default character.
+* Added prototype ship scattergun (pellet spread) and charge-and-release railgun.
+
+### Loading Screens & Visuals
+
+* Added 16 rotating tips, including **Hold F1 to respawn**. Tips change every eight seconds with clearer text and keybind icons.
+* Added bike dust and hover water wakes. Fixed wakes below the water surface and improved ground/ship explosions and target marker visibility.
+
+### Wallet
+
+* Wallet addresses and SOL, ATLAS, POLIS, and USDC balances are hidden by default. One privacy toggle controls both.
+
+## SAGE C4
+
+With Phase 3.2 live, there was not much news to share during the Atlas Brew this past week. However, the discussion unearthed a few interesting tidbits we are sharing below.
+
+### Unique Crew considered for Phase 4
+
+Unique Crew is being considered as a major direction for Phase 4\. José (Lore & Community) said he and John (Product Manager) want to work on the Crew module, with individual characters gaining their own stats, aptitudes, missions, gear, loadouts, and gameplay effects. John supported starting with the PDA plumbing and missions, then testing how leveled Crew might affect ship statistics and crafting speed. The goal would be to launch this during phase 4 (requiring a reset).
+
+José separately said leaderboards and achievements are being built for Phase 4.
+
+### Nemesis Engine
+
+Phase 3.2 updated the existing Nemesis Engine. John said the first days after release were spent testing combat and movement, reducing compute budgets, and fixing failures. That meant less of the updated AI behavior had shipped than he had hoped. During the Brew, he was staging an Ustur Starbase garrison with a capital ship and smaller faction fighters; MUD, ONI, and neutral-faction garrisons were expected to follow.
+
+The Brew also revisited the planned [merchant economies](https://aephia.com/star-atlas/weekly-star-atlas-newsletter-250/). Jorvik pirates are intended to roam in regional packs, avoid unarmed ships and fights they expect to lose, and retreat when overmatched. Three merchant factions should then expand into unaligned territory, place Claims, mine resources, develop bases, and populate local markets.
+
+Good to know: The broader system contains more than 80 NPC factions that can be used for future campaigns and sector content.
+
+### Claim Stakes, governance, and progression
+
+In Phase 3.2, everyone has 1 million PVP to use for regional governance. However, multiple wallets should eventually link to a single zProfile before this feature can work on mainnet. A player’s PVP would aggregate into a single SAGE profile before being delegated among Starbases. In the current PTR example, 1 million PVP requires 250 Crew and 500,000 PVP requires 125\. Above 1 million, the Crew requirement increases more rapidly to discourage a single holder from concentrating all influence at a single Starbase.
+
+Michael (CEO) clarified the various assets and mechanics involved in regional governance, as there has been some confusion about which assets to use for what purpose in C4\. Governance requires delegated PVP, Crew, and diplomat housing, while Crafting Habs are separate modules that let their owners craft without paying the public crafting fee.
+
+The 2022 Start Sequence bundle is being mapped onto that split. The asset sold as a CSS Land Plot, and listed as [Housing](https://play.staratlas.com/market/?category=structure&itemClass=housing) on the Galactic Marketplace, will be repurposed as the Habitat for diplomat housing. Owners will later receive a separate CSS land claim when plots become available; Crafting Stations are required to install a Crafting Hab. They are already separate and have already been dropped. You can find these in the [Hab Assets](https://play.staratlas.com/market/?category=structure&itemClass=hab+assets) category. 
+
+While on the topic, Michael addressed a community concern by stating that the team will deliver on every original Start Sequence promise, including any documented first rights to residential or commercial CSS plots.
+
+A related OMO Marketplace refresh added eight new CSS Housing listings across MUD, ONI, and USTUR at tiers 0 through 2\. Tiers 3 through 5 remain unpriced and on hold while the team gathers better price discovery. The same refresh raised the prices of the Fimbul Sledbarge, Claim Stake T2, and Claim Stake T3 by 15%.
+
+Crafting Habs also still need an economic balance pass. One installable component can currently create effectively unlimited crafting speed, which Michael described as broken and placed on his backlog.
+
+One part of progression did not make Phase 3.2\. Proportional combat XP, proportional loot distribution, and a global diminishing-returns curve for XP all depend on an on-chain ledger that can check historical balances in real time. Michael said the prototype is built and validated, with a minor release likely in the “not-too-distant future.” There is no committed version or date yet.
+
+## Sneak Peeks
+
+Gary Sanchez (Vehicle Art Director) published an [early concept exploration for the Fimbul BYOS datarunner](https://www.artstation.com/artwork/Y8P5JK) last week, which eventually grew into the Fimbul BYOS Ranger.
+
+![image](https://assets.aephia.com/wp-assets/48e36c3244898fa59ad349500af9ae6856c4c1966bfb0b99b79ad4ff67af393f.png)
+
+Early Fimbul BYOS Data runner concept \[by [Gary Sanchez](https://www.artstation.com/artwork/Y8P5JK)\]
+
+On the [ArtStation page](https://www.artstation.com/artwork/Y8P5JK), Gary wrote:
+
+> Fimbul BYOS datarunner -early concept ideas/exploration- 2023-2024 . Tried to make strong iconic silhouettes specially front view, and asymetrical ship, before the gd spec inputs where I had to rationalize size of cockpit and more, while keeping main silhouette. This early concept has become then the Byos Ranger on second concept phase – M class
+
+The team also shared a new Declassified [post](https://x.com/staratlas/status/2125021579499503659/photo/1) on X, stating: “Why not… another ship, declassified. And yes, that is a Pearce F4 in its line of sight.”
+
+![Star Atlas - Declassified ship](https://assets.aephia.com/wp-assets/abc5882822213b3b2a4870e4a088b29d8333eb3f41883b5b27ea0ba6cd2434c7.png)
+
+Star Atlas – Declassified ship \[[Source](https://x.com/staratlas/status/2125021579499503659/photo/1)\]
+
+_That is it for this week! Thanks for reading, and until the next!_
