@@ -1,0 +1,74 @@
+---
+title: "Weekly Star Atlas Newsletter #260"
+date: "2026-12-14T19:56:40"
+modified: "2026-12-14T19:56:40"
+type: "newsletter"
+slug: "weekly-star-atlas-newsletter-260"
+description: "With the holiday break fast approaching, the Star Atlas team is aiming to get SAGE C4 Update 3.3 into players&#8217; hands before the end of the week. Meanwhile, the experimental stealth system reached an important technical milestone, and the Nemesis Engine is undergoing some architectural changes aimed at making NPCs far more responsive. Over in UE5, Super Phoenix Sports has confirmed its holiday tournament for December 18, giving players one more community event to look forward to before the break."
+image: "https://assets.aephia.com/wp-assets/df8409b7126f46fe66817c8fefd191033d78c3ec17d0efe3b5b122974ee56308.png"
+author:
+  id: 1
+  name: "Funcracker"
+wp:
+  id: 19029
+categories: ["news","Newsletter"]
+---
+
+_Welcome to our 260th newsletter on Star Atlas! This weekly newsletter, published by Aephia Industries, focuses entirely on the development of this ambitious game. Here, we attempt to aggregate all the newsworthy tidbits revealed, primarily by the team, throughout the past week._
+
+---
+
+With the holiday break fast approaching, the Star Atlas team is aiming to get SAGE C4 Update 3.3 into players’ hands before the end of the week. Meanwhile, the experimental stealth system reached an important technical milestone, and the Nemesis Engine is undergoing some architectural changes aimed at making NPCs far more responsive. Over in UE5, Super Phoenix Sports has confirmed its holiday tournament for December 18, giving players one more community event to look forward to before the break.
+
+_Let’s dive in!_
+
+![Star Atlas Declassified - Calico Skiptrace (Medium Bounty Hunter)](https://assets.aephia.com/wp-assets/3020aedbd41c17d635026027e6aa1c5aa330732909b42da9b63ed17cf0d3f9bb.png)
+
+Star Atlas Declassified – Calico Skiptrace (Medium Bounty Hunter) \[[Source](https://x.com/staratlas/status/2130089986720677951)\]
+
+## SAGE C4
+
+### Update 3.3 targeted before the holiday break
+
+SAGE C4 PTR **Update 3.3** is now targeted for release before ATMTA closes for its holiday break on December 18 (see news bits). José (lead storywriter & vibe-coder) repeatedly stressed during [Atlas Brew #234](https://youtu.be/FYzAI332XeU) that this is a _target_, not a promise. There is no confirmed release date yet, and the team has not confirmed whether the update will trigger another reset.
+
+The intended package includes Orbit XP, the first fully on-chain achievement trails and leaderboards, interface improvements, and bug fixes. The achievement system is already present behind a feature flag, with its first trails centered on careers such as mining and scanning.
+
+The new Claim Stake visuals that Danny (CPO) worked on, shown during the Atlas Brew (and kindly [published on YouTube](https://www.youtube.com/watch?v=9Yy3aGADRe8) by Coexist), may also make the update. The team has built **119 buildings across 16 families**, covering hubs, power, processing, farming, storage, and other uses. Developed Claims can appear directly on a planet, with their tier, installed buildings, and current condition visible from the surface. Working, abandoned, and destroyed sites all look different. If the visuals miss 3.3, the team expects them to arrive with Phase 4.
+
+### Stealth passes its first validator test
+
+The proposed stealth system has now worked end-to-end on a Solana validator. [Last week](https://aephia.com/star-atlas/weekly-star-atlas-newsletter-259/), the design only worked locally and still had to prove itself in its intended chain environment. José now expects to finish polishing it for PTR testing in early January, provided no unexpected problem appears.
+
+The validator test clears one of last week’s open questions, but not all of them. We did not get a fresh architecture review from the wider engineering team, and January remains an expectation rather than a committed test date.
+
+### Faster Nemesis responses
+
+John (Product Manager) has changed how the **Nemesis Engine** handles its most common NPC fleets. The existing loop could not scale to thousands of fleets, even after an optimization pass. Extra-extra-small and extra-small safe-zone fleets are therefore moving into a dedicated on-chain program with predetermined lifecycles and behavior. John estimated that these fleets created roughly **86% of the engine’s workload**.
+
+The replacement program had already been built last week. The old and new systems were expected to run side by side for a day or two before the original spawning mechanic was removed. Garrison and roaming-pirate logic could later move to the same structure.
+
+The goal is for NPCs to notice and respond to nearby players within roughly **five to ten seconds**. At the time of the Brew, it took around **twelve minutes**. Existing garrisons and safe-zone fleets remain partly operational while the migration is underway.
+
+This has also pushed the merchant economy down the priority list. The team is focusing first on more varied roaming fleets, reliable Medium Risk Zone spawning, active garrisons, and Combat XP. Merchant bases and reputation are already configured, but their transport, market activity, and broader economic consequences will follow.
+
+![The SPS Star Atlas Tournament takes place on December 18th, featuring three game modes: Racer, Shooter, and Duos [Source]](https://assets.aephia.com/wp-assets/482fee5e124bad024b645524314deb3c34c406aae155cc8633be86fc517d6b6e.png)
+
+The SPS Star Atlas Tournament takes place on December 18th, featuring three game modes: Racer, Shooter, and Duos \[[Source](https://x.com/SuperPhoenixSPS/status/2131457517397889409)\]
+
+## UE5
+
+Super Phoenix Sports confirmed a [holiday Star Atlas tournament](https://discord.com/events/1442311978784788525/1580590656122916944) for **Friday, December 18 at 18:00 UTC**. The event has separate Pro and Casual brackets, with [Racer, Shooter, and Duos](https://x.com/staratlas/status/2131486470787752352) as the announced game modes. Neo\_Armstrong and Aleksa Flamingo will provide commentary, while **José** and **Brad** (lead UE5 developer) from the Star Atlas team are scheduled to join as special guests.
+
+Players interested in competing can contact the organizers through the [SPS Discord](https://discord.gg/K9FB3uT5jC). There will also be Iris’ Blessing tickets awarded during the event. The regular Galia Game Night planned for December 18 has been canceled to make room for the tournament.
+
+The team had also submitted a new UE5 build for Epic review last week. No public update had confirmed its approval by Sunday.
+
+## News Bits
+
+To wrap up this issue, here are some final bits of news:
+
+* **Year-end schedule**: Last week, the team said the December 16 Atlas Brew would be the final episode of 2026\. ATMTA’s holiday break runs from December 18 through January 4, with no Atlas Brew during that period.
+* **Prizes**: The quarterly **Iris’ Blessing drawing** took place this past Friday. If you won anything, you should have been tagged in the (recently renamed) [#quarterly-drawing](https://discord.com/channels/789226204980707409/1438946183677612054) channel on Discord! The next drawing will be March 12th, 2027!
+
+_That is it for this week! Thanks for reading, and until the next!_
