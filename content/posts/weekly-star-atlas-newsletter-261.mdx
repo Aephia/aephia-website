@@ -1,7 +1,7 @@
 ---
 title: "Weekly Star Atlas Newsletter #261"
 date: "2026-12-21T18:29:26"
-modified: "2026-12-21T18:29:28"
+modified: "2026-12-21T20:30:50"
 type: "newsletter"
 slug: "weekly-star-atlas-newsletter-261"
 description: "Before heading off for the holidays, the Star Atlas team shared more details on the upcoming SAGE C4 Update 3.3, which will bring another PTR reset alongside substantial progression and economic changes. We also learned that Phase 4 is now targeting Q1 2027, and the team surprised us with a couple of videos showcasing an ambitious, albeit experimental, new direction for SAGE. Meanwhile, UE5 received a substantial update of its own, introducing six ship-weapon families, numerous multiplayer improvements, and the long-awaited Prestige Pass overhaul."
@@ -85,7 +85,7 @@ While we got SAGE news this past week, the UE5 game got actual updates!
 
 The [Prestige Pass overhaul](https://discord.com/channels/789226204980707409/1156343224747688007) went live on December 19\. The full progress reset announced in [Newsletter #259](https://aephia.com/star-atlas/weekly-star-atlas-newsletter-259/) has now happened, and a fresh 90-day season is underway. Previously claimed Crew XP remains unaffected.
 
-Combat challenges now have separate Players and Bots tracks, with either track completing the objective. Ship objectives accept Siege or Deathrace, nine new Melee Elimination challenges were added, and players can reroll one incomplete Daily challenge per UTC day without losing progress on their other Dailies. Daily challenges reset at **00:00 UTC**, and bots now count toward Prestige Pass progress.
+Combat challenges now have separate tracks for Players and Bots, with either track completing the objective. Ship objectives accept Siege or Deathrace, nine new Melee Elimination challenges were added, and players can reroll one incomplete Daily challenge per UTC day without losing progress on their other Dailies. Daily challenges reset at **00:00 UTC**, and bots now count toward Prestige Pass progress.
 
 Players who changed graphics settings while the earlier issues were being resolved should restore their normal settings and stop forcing `DX11` through Epic Games. 
 
@@ -106,9 +106,62 @@ The current implementation covers extra-extra-small through small weapons, with 
 
 The patch rebuilt parkour in C++, improved multiplayer animation syncing, and fixed several cases where remote players froze or glided. V2 Siege can now continue through multiple rounds without breaking up the lobby. The server browser received fixes for empty lists, stale lobbies, canceled matchmaking, and casual matches that appeared to contain no players. Standard races no longer allow ship weapons, while Deathrace keeps them and now has an elimination feed.
 
-**Ledger login** should work again, hangar ownership now checks ships across multiple SPL token accounts, and ships or Crew transferred from SAGE should no longer disappear from inventory. The team fixed conflicts between DirectX 12 and competing upscaling systems, closed two remote-animation crash paths, and restored local Windows crash logs and minidumps.
+**Ledger login** should work again, hangar ownership now checks ships across multiple SPL token accounts, and ships or Crew transferred from SAGE should no longer disappear from inventory. The team fixed conflicts between DirectX 12 and competing upscaling systems, closed two remote-animation crash paths, and restored local crash logs and minidumps.
 
-Brad (lead UE5 developer) confirmed that full-scale procedural planets can now replicate in multiplayer. Ships and basic multicrew positions already did so, leaving planets as the missing piece. The broader multiplayer structure remains in research. The team is considering separate connected instances instead of seamless server meshing, but has not finalized the design or attached a timeline.
+Here are the full patch notes for patch CL403:
+
+**MOVEMENT, PARKOUR & COMBAT**
+
+* Parkour & Animations  
+  * Rebuilt parkour in C++ with Air Catch, Ground Mantle, Ground Climb, Ground Hurdle, and Drop Vault, smoother multiplayer sync, and updated animations.
+  * Fixed animation-freeze/gliding poses on pivots, landings, bunnyhops, and remote players, plus a braking-friction mismatch.
+* Shields & Kill Attribution  
+  * Fixed Ustur Body 2 and Punaab shields being bypassed on dedicated servers and ensured Bubbie shields/Jetties initialize reliably.
+  * Fixed ship lethal-hit credit and duplicate “was swept by the cosmic currents” Siege kill-feed entries; passengers inherit killer credit and stale data clears on respawn.
+
+**SHIPS, WEAPONS & RACING**
+
+* Weapons, VFX & Shop  
+  * Added XXS/XS/S muzzle flash VFX (Cannon, Energy/Kinetic Repeater, Railgun, Scatter), updated tracer/glow/projectile effects, and rebalanced ship weapons.
+  * Standardized default XXS/XS/S guns to T1 Energy Repeaters (M+, mining lasers, XXXS unchanged) and stocked all six generic weapon types (T1/T3/T5) in the Galia shop.
+* Pearce X5 Flight Alignment  
+  * Fixed Pearce X5 hit registration, targeting, 3D brackets, and nameplate offset in flight via hull collision, animated-center markers, and server flight-height sync.
+* Racing, Deathrace & Controls  
+  * Disabled ship weapons in standard races while keeping Gate 1 weapons in Deathrace, and added the elimination kill feed HUD to Deathrace.
+  * Fixed late ship boarding bypassing the 3s race countdown or grid slots, and set rear camera hold to 0.5s (C / D-Pad Left).
+
+**MULTIPLAYER & SERVER BROWSER**
+
+* V2 Siege & Lobbies  
+  * Enabled multi-round V2 Siege keeping players together, resetting objective hull/shields and captures each round, and crediting stats only to participants.
+  * Fixed players viewing post-match results at round start staying stuck at 0 kills, deaths, and score.
+* Server Browser & Matchmaking  
+  * Fixed Play → Join empty lists, stale lobbies, and 0-player casual matches; added live listen-server counts, higher search limits, and empty-friends filtering.
+  * Fixed cancelled/timed-out matchmaking recovery, clearer start-refusal messages, and added a Main Menu disconnect notice on network drops.
+
+**PROGRESSION, HANGAR & WALLET**
+
+* Mastery & Rewards  
+  * Fixed duplicate/+ 0 mastery tiles, multi-round mastery replay, Kinetic Shotgun Mastery 2’s wrong skin, and Shockwave Rifle kill tracking.
+* Hangar & Ledger  
+  * Fixed missing hangar checkmarks for ships across multiple SPL token accounts and improved live balance/metadata sync.
+  * Improved Windows Ledger HID detection, off-chain SIWS reliability, and connect/unlock auto-retry; fixed Nevermind / Proceed labels on Delete Wallet. LEDGER WALLET LOGIN SHOULD NOW WORK!!
+
+**GRAPHICS, STABILITY & MENU**
+
+* DX12, Upscaling & Crashes  
+  * Fixed silent DX12 crashes from FSR Frame Interpolation vs. DLSS (FI off by default), hardened FSR DX12 upscaling, and fixed DLSS / FSR / TSR exclusivity, saving, resolution reset, and Restore Defaults.
+  * Fixed UE 5.8 remote-movement crashes on destroyed surfaces and parallel animation state-machine memory crashes; restored local Windows crash logs/minidumps.
+* Main Menu & Startup  
+  * Fixed the Sogmian main menu AerospaceOne taking idle self-damage and removed the Coherent logo from the 4K startup credits video.
+
+### Planet Replication
+
+So far, whenever the community has asked about bringing the Galia Game Mode to multiplayer so we could start to get a taste of the MMO that Star Atlas is set to become, the response has been that this is not yet possible. The reason: Not everything the game client created locally can be replicated 1:1 across the network. Specifically, the planets that are procedurally generated, and slightly different for each player (think of trees standing in slightly different locations), can not.
+
+Therefore, during the Brew, it was big news when Brad (lead UE5 developer) confirmed that the team had finally replicated full-scale procedural planets in multiplayer. Ships and basic multicrew positions already did so, leaving planets as the missing piece. The broader multiplayer structure remains in research. The team is considering separate, connected instances rather than seamless server meshing, but has not finalized the design or provided a timeline. 
+
+That said, the team still plans to move attention back to UE5 once SAGE C4 is live on mainnet. It stands to reason we can expect some interesting multiplayer developments next year.
 
 ### SPS Tournament
 
@@ -125,8 +178,7 @@ Talking about community member Z, he published his long-awaited UE5 tutorial vid
 
 On the topic of SPS, they [interviewed](https://x.com/SuperPhoenixSPS/status/2134697697856663833) José and Brad, so if you want to watch something this holiday period, check this out!
 
-<XTweet id="2134697697856663833" url="https://x.com/SuperPhoenixSPS/status/2134697697856663833" authorName="Star Atlas Lore Master<br>
-MagicPuncher — Unreal Engine 5 Engineer<br><br>🎤 Interviewed by <a href="https://x.com/mrLanzer?ref_src=twsrc%5Etfw">@MrLanzer</a><br><br>Get ready for some exclusive Star Atlas insights!<a href="https://x.com/staratlas?ref_src=twsrc%5Etfw">@StarAtlas</a> <a href="https://x.com/hashtag/StarAtlas?src=hash&amp;ref_src=twsrc%5Etfw">#StarAtlas</a> <a href="https://x.com/hashtag/SuperPhoenixSports?src=hash&amp;ref_src=twsrc%5Etfw">#SuperPhoenixSports</a> <a href="https://x.com/hashtag/SolanaGaming?src=hash&amp;ref_src=twsrc%5Etfw">#SolanaGaming</a> <a href="https://t.co/w5W3ELCqAG">pic.twitter.com/w5W3ELCqAG</a></p>&mdash; SUPER PHOENIX SPORTS" authorHandle="@SuperPhoenixSPS" date="2026-12-20">
+<XTweet id="2134697697856663833" url="https://x.com/SuperPhoenixSPS/status/2134697697856663833" authorName="SUPER PHOENIX SPORTS" authorHandle="@SuperPhoenixSPS" date="2026-12-20">
 🔥 WANTED ALPHAS? WE&#39;VE GOT THEM!
 
 🎙️ LIVE INTERVIEW
