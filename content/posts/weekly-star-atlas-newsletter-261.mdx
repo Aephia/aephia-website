@@ -1,7 +1,7 @@
 ---
 title: "Weekly Star Atlas Newsletter #261"
 date: "2026-12-21T18:29:26"
-modified: "2026-12-21T21:12:00"
+modified: "2026-12-21T21:46:44"
 type: "newsletter"
 slug: "weekly-star-atlas-newsletter-261"
 description: "Before heading off for the holidays, the Star Atlas team shared more details on the upcoming SAGE C4 Update 3.3, which will bring another PTR reset alongside substantial progression and economic changes. We also learned that Phase 4 is now targeting Q1 2027, and the team surprised us with a couple of videos showcasing an ambitious, albeit experimental, new direction for SAGE. Meanwhile, UE5 received a substantial update of its own, introducing six ship-weapon families, numerous multiplayer improvements, and the long-awaited Prestige Pass overhaul."
@@ -40,6 +40,7 @@ The reset comes with several progression and economic changes:
 * **Diminishing returns** will be calculated across a player’s complete profile for each **license** **tree**, rather than for a single fleet or entity at a time. The team expects this to reduce the progression and earning gap between large and small portfolios.
 * The first on-chain achievement release contains **275 achievements** across the game’s careers, including achievements tied to the Democracy Module.
 * **Claim Stake** and **Crafting Hab economics** have been reworked, including building costs, slot capacity, Crew requirements, extraction rates, and earning potential.
+* The **Data Runner** loop has been overhauled (once more). Scanning will require dedicated scanning charges as the consumption resource (replacing toolkits). There are three charge types, used based on the scan type selected. Successful scans produce data cubes that can be opened to locate loot on the map. They can also be merged into more exclusive data cubes. On top of this, there are all-new (improved) loot tables.
 
 ### Claim Stake UI Improvements
 
@@ -201,7 +202,7 @@ Here we have two smaller news items that may be relevant to some of you.
 
 ### SLY Assistant fix
 
-Players experiencing problems with SLY Assistant in **SAGE: Starbased** can restore it through Tampermonkey by opening **SLY Assistant → Edit**, finding `const addressLookupTableAddresses =` around line 56, and replacing the entire old declaration with: 
+Players experiencing problems with SLY Assistant in **SAGE: Starbased** can restore it through Tampermonkey by opening **SLY Assistant → Edit**, finding `const addressLookupTableAddresses =` around line 56, and replacing the entire old declaration with:
 
 `const addressLookupTableAddresses = [ new solanaWeb3.PublicKey('FD79tNYXAvqxcvqEtGwn9o4jSNitnrRLdpEyn4oNHphr'), new solanaWeb3.PublicKey('5NrYTRkLRsSSJGgfX2vNRbSXiEFi9yUHV5n7bs7VM9P2'), new solanaWeb3.PublicKey('BsCN5mSd41m8xHUjxpoYjAW3omyXXHBqdsynb4wkbUiv'), ];`
 
